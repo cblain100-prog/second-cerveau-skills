@@ -62,7 +62,9 @@ Pour chaque élément à garder : applique d'abord la **carte de routing lue à 
 2. Décision / état / résumé liés à un terrain ou projet précis ?
    → identifie le terrain et le sous-dossier le plus précis
    → append dans son notes.md sous le header du jour (créer si absent),
-     OU dans _context.md si ça change durablement le contexte du terrain
+     OU, si ça change durablement le contexte du terrain, réécrire la ligne
+     concernée du _context.md (jamais un bloc daté, jamais l'ancienne version
+     gardée à côté : il ne dit que ce qui est vrai aujourd'hui, 150 lignes au plus)
 
 3. Doctrine / méthode / connaissance réutilisable transverse ?
    → le `Docs/<type>/` du terrain qui s'en servira le plus (il n'y a pas de dossier transverse : si un second terrain en a besoin, un [[wikilink]] suffit) : `1 Terrains/<terrain>/Docs/<type>/[titre-kebab].md`

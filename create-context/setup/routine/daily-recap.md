@@ -64,7 +64,7 @@ S'il n'y a rien de notable : le resume tient en une ligne, "rien de notable dans
 
 Applique STRICTEMENT la table de destinations decouverte a l'ETAPE 0.
 
-Pour chaque information : repere la regle du vault qui couvre ce type de contenu, et append a la destination prevue, sous un header `## AAAA-MM-JJ (messagerie)`, sans rien ecraser.
+Pour chaque information : repere la regle du vault qui couvre ce type de contenu, et ecris-la a la destination prevue, sous un header `## AAAA-MM-JJ (messagerie)`, sans rien ecraser. JAMAIS dans un `_context.md` ni dans un `AGENTS.md` : ces fichiers ne disent que ce qui est vrai aujourd'hui, jamais un journal. Si la destination prevue est le `_context.md` d'un terrain, ecris dans une note datee du terrain (`Docs/AAAA-MM-JJ-sujet.md`, frontmatter `date` + `source`), ou dans la note existante du meme sujet ; si l'information change un fait durable du `_context.md` (une adresse, un statut, une decision), reecris la ligne concernee au lieu d'ajouter un bloc.
 
 - Destination de type dossier de personnes ou contacts : liste ses sous-dossiers, matche le nom cite (insensible a la casse et aux accents, tolerant aux variantes), ecris dans celui qui correspond. Aucun match : cree l'entree a l'endroit que le vault prevoit pour un nouveau contact.
 - Une information qui ne correspond a aucune regle : la destination "non classe" prevue par le vault (inbox ou equivalent), a defaut un fichier `AAAA-MM-JJ-titre.md` a l'endroit le plus generique.

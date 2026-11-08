@@ -21,6 +21,7 @@ Le skill jumeau `/context-migrate` sert quand le dossier contient déjà un cont
 - **Des terrains.** Un terrain, c'est un domaine où la personne opère. Le terrain **business** (nom de la boîte ou de la marque) contient `Clients/`, `Process/` découpé par équipe, `Outils/`, `Docs/` en sous-dossiers, et son propre `AGENTS.md` : c'est le dossier qui se partage le jour où quelqu'un rejoint l'équipe. Les terrains de **vie** (Perso, Admin, Santé) n'ont qu'un `_context.md` et un `Docs/`.
 - **Le contenu n'est pas un terrain** : publier est un process du marketing. La voix et les règles vivent dans `Process/Marketing/`, la matière dans `Docs/marketing/`.
 - **Le code n'est pas dans le dossier de contexte** : deux dossiers côte à côte, le dossier de contexte et `Apps/` dans le même dossier parent (le code). Le lien est fait par Claude via le skill `/create-app` (fiche dans le dossier de contexte, `AGENTS.md` dans l'app). La personne retient « Brain c'est ce que je sais, Apps c'est ce que je construis, je parle toujours depuis Brain ».
+- **Un `_context.md` ne se surcharge jamais** : il ne dit que ce qui est vrai aujourd'hui, puis où trouver les notes. Pas de journal daté, pas d'ancienne version gardée (la sauvegarde git la garde), 150 lignes au plus ; ce qui déborde devient une note dans `Docs/` avec une ligne de renvoi. Un `AGENTS.md` : 16 Ko au plus. Cette règle est écrite dans l'`AGENTS.md` généré (§ « Quel fichier pour quoi » de `references/structure.md`), et le garde-fou `setup/scripts/garde-contexte.sh` la fait respecter après chaque écriture. C'est ce skill qui la porte : aucun autre skill n'est nécessaire.
 - **Deux réflexes de mémoire** : les corrections en direct vont dans la source de vérité du sujet (Règle #1, dans `AGENTS.md`) ; `/save` en fin de session range le reste. `/save` est livré avec le pack de skills, ce skill ne l'installe pas, il l'explique.
 - **Le dossier ouvert (`pwd`) devient le dossier de contexte.** Jamais de sous-dossier `Brain/`.
 
@@ -232,7 +233,7 @@ Suis `references/structure.md` dans cet ordre. Toujours les vraies réponses, ja
 6. **Import ChatGPT / Claude** (si Phase 0.3) : ses infos ont déjà nourri les étapes 3 à 5 comme des réponses d'interview. Ici, seulement ce qui n'a pas de bloc : projets, GPT personnalisés et fichiers déposés, rangés selon le tableau de `references/import-ia.md` § 6 (projets récurrents et GPT notés comme skills à créer). Puis `0 Inbox/import-ia/` part dans `2 Archives/import-ia-<date>/`.
 7. **Assets** : chaque fichier fourni est copié au bon endroit (charte → `Docs/charte/`, modèles → `Docs/templates/`, photos → `Docs/charte/`) ; un lien ou un document lourd reste où il est et la note pointe dessus. Jamais un copier-coller brut : l'essentiel, plus le pointeur.
 8. **Message de fin d'installation** (§ 6) : pas de fichier journal (abandonné), ce récap se dit à l'oral en Phase 4.
-9. **Skills du pack.** Le pack livré à la personne, c'est exactement : `create-context`, `context-migrate`, `create-app`, `save`, `tri-inbox`, `grill-me`, `partager`, `nouveau-skill`. Ils vivent dans `Skills/` à la racine du dossier de contexte (dossier visible, comme le reste). **Rien dans le `.claude/` du dossier de contexte** : ni skill, ni lien, ni script. Chaque outil lit les skills à une adresse fixe du dossier personnel de l'utilisateur, hors du dossier de contexte (Claude Code : `~/.claude/skills` ; Codex : `~/.agents/skills`) : `link-skills.sh` fait de chacune UN raccourci vers `Skills/`, une fois pour toutes. Un skill ajouté dans `Skills/` est vu immédiatement, rien à relancer. La phrase d'installation du pack a déjà fait ça. Ici tu vérifies : `ls Skills/` montre les huit, `readlink ~/.claude/skills` renvoie le chemin de `Skills/`, et `.claude/` du dossier de contexte est vide ou ne contient que `settings.json`. Si des skills ou des liens traînent dans `.claude/skills/` du dossier de contexte (installation à l'ancienne) : déplacer les vrais dossiers vers `Skills/`, supprimer `.claude/skills/`, relancer `CLAUDE_PROJECT_DIR="$(pwd)" bash Skills/create-context/setup/scripts/link-skills.sh`. Un skill du pack absent : ne pas le recréer, le dire en Phase 4. Aucun autre skill n'est promis à la personne. Les skills propres au business que la personne créera plus tard iront dans `1 Terrains/<Business>/Skills/` (partagés avec l'équipe par Drive) ; le même script les relie.
+9. **Skills du pack.** Le pack livré à la personne, c'est exactement : `create-context`, `context-migrate`, `create-app`, `save`, `tri-inbox`, `grill-me`, `partager`, `nouveau-skill`, `revue-du-contexte`. Ils vivent dans `Skills/` à la racine du dossier de contexte (dossier visible, comme le reste). **Rien dans le `.claude/` du dossier de contexte** : ni skill, ni lien, ni script. Chaque outil lit les skills à une adresse fixe du dossier personnel de l'utilisateur, hors du dossier de contexte (Claude Code : `~/.claude/skills` ; Codex : `~/.agents/skills`) : `link-skills.sh` fait de chacune UN raccourci vers `Skills/`, une fois pour toutes. Un skill ajouté dans `Skills/` est vu immédiatement, rien à relancer. La phrase d'installation du pack a déjà fait ça. Ici tu vérifies : `ls Skills/` montre les neuf, `readlink ~/.claude/skills` renvoie le chemin de `Skills/`, et `.claude/` du dossier de contexte est vide ou ne contient que `settings.json`. Si des skills ou des liens traînent dans `.claude/skills/` du dossier de contexte (installation à l'ancienne) : déplacer les vrais dossiers vers `Skills/`, supprimer `.claude/skills/`, relancer `CLAUDE_PROJECT_DIR="$(pwd)" bash Skills/create-context/setup/scripts/link-skills.sh`. Un skill du pack absent : ne pas le recréer, le dire en Phase 4. Aucun autre skill n'est promis à la personne. Les skills propres au business que la personne créera plus tard iront dans `1 Terrains/<Business>/Skills/` (partagés avec l'équipe par Drive) ; le même script les relie.
 10. **Contrôles** (§ 7) : les six, exécutés tels qu'écrits (avec `/usr/bin/grep` et les motifs quotés) et lus. Un échec se corrige avant de continuer.
 
 ### Plomberie : sauvegarde en ligne et relevé du soir (proposés, jamais imposés)
@@ -256,7 +257,7 @@ Deux derniers réglages, tu me dis oui ou non :
 On installe ? (les deux / juste la sauvegarde / juste le relevé / rien)
 ```
 
-Puis : `bash Skills/create-context/setup/install.sh "$(pwd)" 23`. Idempotent. Il fait : dépôt git local + `.gitignore`, hooks SessionStart (récupérer) et SessionEnd (sauvegarder) dans `.claude/settings.json` qui appellent les scripts restés dans `Skills/create-context/setup/scripts/`, le raccourci des skills (une fois), tâche du soir (launchd), dépôt **privé** GitHub si `gh` est connecté. Il ne copie rien dans `.claude/`.
+Puis : `bash Skills/create-context/setup/install.sh "$(pwd)" 23`. Idempotent. Il fait : dépôt git local + `.gitignore`, hooks SessionStart (récupérer) et SessionEnd (sauvegarder) dans `.claude/settings.json` qui appellent les scripts restés dans `Skills/create-context/setup/scripts/`, hook PostToolUse `garde-contexte.sh` (prévient Claude quand un `_context.md` ou un `AGENTS.md` déborde, voir § « Quel fichier pour quoi » de `references/structure.md`), le raccourci des skills (une fois), tâche du soir (launchd), dépôt **privé** GitHub si `gh` est connecté. Il ne copie rien dans `.claude/`.
 
 Règles : non à la sauvegarde → lancer quand même (git local et hooks protègent des bêtises), aucun dépôt distant. Non au relevé → retirer la tâche (`launchctl unload ~/Library/LaunchAgents/com.claude.schedule.daily-recap-<slug>.plist` puis supprimer le fichier). `gh` non connecté → l'installateur affiche les commandes, ne pas les taper à sa place (compte et navigateur de la personne). Dépôt toujours privé, sans exception. Relevé sans messagerie connectée → installé, mais dire qu'il ne servira qu'une fois un compte branché. Hors Mac → pas de tâche planifiée, le reste marche.
 
@@ -285,6 +286,8 @@ pour moi : qui tu es en résumé, comment tu veux que je te parle, ce que
 je ne dois jamais faire sans toi, et où est rangée chaque chose.
 Quand tu me corriges (« non, plutôt comme ça »), j'écris la correction
 au bon endroit et je te dis où. La fois d'après, je m'en souviens.
+Je remplace l'ancienne version au lieu d'empiler : chaque fichier
+ne dit que ce qui est vrai aujourd'hui, il ne grossit pas avec le temps.
 
 TES TERRAINS
 Un terrain, c'est un domaine de ta vie. J'en ai créé [N] :
@@ -335,6 +338,8 @@ COMMENT ON TRAVAILLE À PARTIR DE MAINTENANT
 4. Tu me donnes un fichier, un lien, une idée : j'en fais une note
    rangée au bon endroit, reliée à ce qui existe déjà.
 5. Avant de fermer, tu tapes /save : je range ce qu'on s'est dit.
+6. Une fois par semaine, tu tapes /revue-du-contexte : je te montre ce
+   que j'ai rangé, et tu réponds à mes questions pour que tout reste juste.
 
 TES SKILLS : LES OUTILS QUE TU ME DONNES
 Un skill, c'est une façon de faire écrite dans un fichier texte, que
@@ -343,9 +348,11 @@ un skill qui sait ta numérotation, tes mentions légales, où est ton RIB.
 Tu tapes /facturer et je le fais comme toi, à chaque fois.
 
 Où ils sont : dans le dossier « Skills » de ton contexte, un dossier par
-skill, visible comme le reste. Tu en as huit pour commencer :
+skill, visible comme le reste. Tu en as neuf pour commencer :
    /create-context, /context-migrate : ce qu'on vient de faire.
    /save : à la fin d'une session, je range ce qu'on s'est dit.
+   /revue-du-contexte : une fois par semaine, je te montre ce que
+   j'ai rangé et je te pose mes questions sur ce qui n'est pas clair.
    /tri-inbox : je vide le dossier Inbox.
    /create-app : je crée ou je reprends une application.
    /grill-me : je te pose des questions pour sortir ce que tu sais sur

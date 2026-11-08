@@ -164,10 +164,10 @@ Suis `../create-context/references/structure.md` pour tout ce qui est créé. Ce
 
 ### 3.3 Le reste
 
-Steps 3 à 10 de la Phase 3 de `/create-context` (structure.md § 3 à § 7, et l'import ChatGPT / Claude s'il a eu lieu), en écrivant les nouveaux fichiers **à partir de l'existant plus l'interview**, sans placeholder. Les contrôles de fin (§ 7) sont obligatoires, plus un septième :
+Steps 3 à 10 de la Phase 3 de `/create-context` (structure.md § 3 à § 7, et l'import ChatGPT / Claude s'il a eu lieu), en écrivant les nouveaux fichiers **à partir de l'existant plus l'interview**, sans placeholder. Les contrôles de fin (§ 7) sont obligatoires (le 7, garde-fou, compte double ici : l'existant repris gonfle vite un `_context.md`, ce qui déborde part en notes dans `Docs/`), plus un huitième :
 
 ```bash
-# 7. plus aucune trace de l'ancien schéma hors archive
+# 8. plus aucune trace de l'ancien schéma hors archive
 ls profil.md memory.md branding.md "2 Ressources" "3 Archives" 2>/dev/null
 find "1 Terrains" -maxdepth 2 -name "ressources" -type d
 grep -rln "profil.md\|memory.md\|2 Ressources\|3 Archives" --include=*.md . | grep -v "2 Archives" | grep -v "Skills/" | grep -v ".claude/"

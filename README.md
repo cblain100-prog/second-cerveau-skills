@@ -1,6 +1,6 @@
-# Pack contexte : les 8 skills
+# Pack contexte : les skills
 
-Ce dossier contient les huit skills qui installent et font vivre ton contexte avec Claude Code, selon la méthode des Terrains ([[doctrine-structure-vault-pilote-agent]]). Testé grandeur nature dans [[test-onboarding-client-fictif-2026-09-19]].
+Ce dossier contient les skills qui installent et font vivre ton contexte avec Claude Code, selon la méthode des Terrains ([[doctrine-structure-vault-pilote-agent]]).
 
 | Skill | Ce qu'il fait | Tu le lances quand |
 |---|---|---|
@@ -17,15 +17,15 @@ Ce dossier contient les huit skills qui installent et font vivre ton contexte av
 
 1. Crée un dossier vide sur ton ordinateur, là où tu veux ton contexte (par exemple `Documents/Mon contexte`). Si tu as déjà un dossier avec des notes ou un ancien contexte, utilise celui-là.
 2. Ouvre Claude Code dans ce dossier.
-3. Colle cette phrase (Claude fait tout : il télécharge, range les skills dans un dossier `Skills/` visible, et les relie) :
+3. Colle cette phrase (Claude fait tout : il décompresse, range les skills dans un dossier `Skills/` visible, et les relie) :
 
-> Installe les skills de https://github.com/cblain100-prog/second-cerveau-skills dans ce dossier : télécharge le dépôt, copie ses huit dossiers de skills (create-context, context-migrate, create-app, save, tri-inbox, grill-me, partager, nouveau-skill) dans un dossier `Skills/` ici (visible, pas caché), puis lance une fois `bash Skills/create-context/setup/scripts/link-skills.sh` pour que Claude Code et Codex sachent où ils sont, vérifie que les huit sont bien là, et dis-moi quoi faire ensuite.
+> Installe les skills du fichier pack-contexte.zip que je viens de télécharger (dans mon dossier Téléchargements) : décompresse-le, copie tous les dossiers qui sont dans `skills/` vers un dossier `Skills/` ici (visible, pas caché), puis lance une fois `bash Skills/create-context/setup/scripts/link-skills.sh` pour que Claude Code et Codex sachent où ils sont, vérifie qu'ils sont tous là, et dis-moi quoi faire ensuite.
 
 4. Claude installe, puis te dit de le relancer. Tu relances Claude Code dans le même dossier et tu tapes `/create-context`.
 
 Tu n'as pas à choisir entre `/create-context` et `/context-migrate` : si ton dossier contient déjà des notes ou un ancien contexte, `/create-context` le voit et te propose de basculer sur la version qui reprend l'existant.
 
-Si tu préfères faire à la main : télécharge `pack-contexte.zip` sur la page du dépôt, décompresse, et copie les huit dossiers qui sont dans `skills/` vers un dossier `Skills/` à l'intérieur de ton dossier de contexte. Puis ouvre Claude Code dans ce dossier et dis « lance Skills/create-context/setup/scripts/link-skills.sh ».
+Si tu préfères faire à la main : décompresse `pack-contexte.zip`, et copie les dossiers qui sont dans `skills/` vers un dossier `Skills/` à l'intérieur de ton dossier de contexte. Puis ouvre Claude Code dans ce dossier et dis « lance Skills/create-context/setup/scripts/link-skills.sh ».
 
 Pourquoi `Skills/` et pas un dossier caché : tes outils doivent être visibles dans le Finder et dans Obsidian, comme le reste de ton contexte, et **ils t'appartiennent, pas à un outil**. Ton dossier de contexte ne contient aucun dossier caché de skills. Chaque outil (Claude Code, Codex) lit les skills à sa propre adresse cachée dans ton dossier personnel, en dehors du dossier de contexte : le petit script fait de cette adresse un raccourci vers ton `Skills/`, une fois pour toutes, pour les deux outils. Après ça, tu ajoutes ou supprimes un skill dans `Skills/`, et c'est tout : rien à relancer. Le jour où tu changes d'outil, tu n'emportes rien, tout est déjà au bon endroit.
 

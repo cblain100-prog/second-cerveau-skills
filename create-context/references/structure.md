@@ -20,7 +20,7 @@ Règles de génération, valables pour tous les gabarits :
 <dossier ouvert>/                     le dossier de contexte, le dossier ouvert lui-même (pas de sous-dossier Brain/)
 ├── AGENTS.md                          SEUL fichier lu automatiquement : qui est la personne, ses règles, sa mémoire, la carte, le routing
 ├── 0 Inbox/                           dépôt brut, trié par /tri-inbox
-├── Skills/                            les skills du pack (create-context, context-migrate, app, save, tri-inbox, grill-me, partager, nouveau-skill), VISIBLES ; jamais de vrai skill dans .claude/
+├── Skills/                            les skills du pack (create-context, context-migrate, create-app, save, revue-du-contexte, tri-inbox, grill-me, partager, nouveau-skill), VISIBLES ; jamais de vrai skill dans .claude/
 ├── 1 Terrains/
 │   ├── <Business>/                    LE terrain business, celui qui se partage le jour où il y a une équipe
 │   │   ├── AGENTS.md                  mode d'emploi du terrain (racine des employés)
@@ -131,13 +131,21 @@ Tu l'ouvres en lançant `claude` depuis ce dossier. Ce fichier est le seul lu au
 
 Un terrain = un `_context.md` (ce qui y est vrai) + un `Docs/` (la matière). Le terrain business ajoute `Clients/`, `Process/`, `Outils/`, `Skills/`, `Apps/`, `Equipe/` et son propre `AGENTS.md` : c'est lui qui se partage le jour où quelqu'un rejoint l'équipe.
 
+## Quel fichier pour quoi
+
+- Règle valable partout → ce fichier. Règle et routing du business → `AGENTS.md` du terrain business.
+- Ce qui est vrai aujourd'hui dans un domaine → son `_context.md`. Une façon de faire → `Process/`. Un client → `Clients/<slug>/`.
+- Une info datée, un raisonnement, une recherche → une note dans `Docs/` (frontmatter `date` et `source`).
+
+**Un `_context.md` ne se surcharge pas.** Il ne dit que ce qui est vrai aujourd'hui, puis où trouver les notes : jamais de journal daté, jamais d'ancienne version gardée « pour l'historique » (la sauvegarde git la garde), 150 lignes au plus. Ce qui déborde devient une note dans `Docs/` et laisse une ligne de renvoi. Même logique pour un `AGENTS.md` : 16 Ko au plus. Un garde-fou (`Skills/create-context/setup/scripts/garde-contexte.sh`) vérifie après chaque écriture et prévient quand ça déborde : désengorger dans la foulée.
+
 ## Règle #1 ABSOLUE : Une correction modifie la source, ne s'empile pas
 
 Toute correction de <Prénom> (négation, « en fait », « plutôt », « je préfère », reproche) est bloquante : la traiter avant de continuer.
 
 1. Appliquer la correction dans la réponse en cours.
 2. Router vers la source de vérité : universelle (vaut dans toute conversation) → **reformuler ou remplacer** la règle correspondante dans la section Règles ou Technique ci-dessous, jamais en empiler une nouvelle à côté ; spécifique à un domaine ou au métier → le fichier-source du terrain business (son `AGENTS.md`, sa `_context.md`, ou le fichier de process concerné : créer la ligne si besoin).
-3. Upsert : info nouvelle → ajouter ; info qui contredit l'existant → modifier la ligne, jamais deux versions côte à côte.
+3. Upsert : info nouvelle → ajouter ; info qui contredit l'existant → réécrire la ligne, l'ancienne version disparaît (jamais deux versions côte à côte, jamais « remplace X du … » ni section « historique »).
 4. Confirmer où c'est parti.
 
 Il n'y a pas de section « leçons récentes » ni de journal des corrections qui s'accumule ici : une correction universelle modifie directement une règle ci-dessous, elle ne s'ajoute jamais en paragraphe daté à part.
@@ -254,7 +262,7 @@ Partager ce dossier via Google Drive, rien d'autre. Permissions dans l'ordre : l
 ```markdown
 # <Business> : contexte
 
-Ce qui est vrai de la boîte aujourd'hui. Mis à jour à chaque décision (Règle #1), jamais empilé. L'état opérationnel daté est dans `Clients/etat-pipeline.md`.
+Ce qui est vrai de la boîte aujourd'hui. Mis à jour à chaque décision (Règle #1), jamais empilé, 150 lignes au plus : un raisonnement ou un détail qui grossit part en note dans `Docs/` avec une ligne de renvoi ici. L'état opérationnel daté est dans `Clients/etat-pipeline.md`.
 
 ## En une phrase
 <Ce que fait la boîte, pour qui, comment elle gagne de l'argent.>
@@ -628,6 +636,8 @@ find "$B/Docs" -maxdepth 1 -type f ! -name _index.md | head
 wc -l AGENTS.md
 # 6. les skills du pack sont dans Skills/, le raccourci du dossier personnel pointe dessus, et .claude/ ne contient (au plus) que settings.json
 ls Skills/ ; readlink ~/.claude/skills ; readlink ~/.agents/skills ; ls -A .claude/ 2>/dev/null
+# 7. aucun _context.md ni AGENTS.md qui déborde (le garde-fou renvoie 0 pour chacun)
+find . -name _context.md -o -name AGENTS.md | $G -vE "$EXCL" | while read -r f; do printf '{"tool_input":{"file_path":"%s"}}' "$PWD/${f#./}" | bash Skills/create-context/setup/scripts/garde-contexte.sh 2>/dev/null || echo "DÉBORDE : $f"; done
 ```
 
-Attendu : 1, 2 et 4 vides ; 3 sans « MANQUE » ; 5 sous 100 ; 6 : les deux `readlink` renvoient le chemin de `Skills/` (ou, si l'utilisateur avait déjà des skills à lui, un raccourci par skill dedans), et `.claude/` est vide ou ne contient que `settings.json`. Un contrôle qui échoue se corrige avant de passer à la Phase 4. Le résultat est dit à la personne en une ligne (« 6 vérifications passées »).
+Attendu : 1, 2 et 4 vides ; 3 sans « MANQUE » ; 5 sous 100 ; 7 sans « DÉBORDE » ; 6 : les deux `readlink` renvoient le chemin de `Skills/` (ou, si l'utilisateur avait déjà des skills à lui, un raccourci par skill dedans), et `.claude/` est vide ou ne contient que `settings.json`. Un contrôle qui échoue se corrige avant de passer à la Phase 4. Le résultat est dit à la personne en une ligne (« 7 vérifications passées »).

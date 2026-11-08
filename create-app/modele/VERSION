@@ -1,0 +1,10 @@
+# Code du cockpit livré avec le skill create-app (archive cockpit.tar.gz).
+# Régénéré par npm run empaqueter-skill dans le dépôt de développement du cockpit.
+commit=f24e11bca2cbc244ae9106f5bf8940451f67e690
+commit_court=f24e11b
+date_du_commit=2026-10-30T14:08:36+01:00
+version_du_modele=0.1.0
+empaquete_le=2026-10-30T13:08:40.903Z
+fichiers=628
+taille_octets=1467622
+sha256=7de0e7bb72be0f47819f5268c4df06c097331dfc8d6597e4fb63f7efc2df59a9

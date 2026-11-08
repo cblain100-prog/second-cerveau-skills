@@ -91,8 +91,13 @@ for event, script in (("SessionStart", "session-pull.sh"), ("SessionEnd", "sessi
     existing = [h.get("command") for e in entries for h in e.get("hooks", [])]
     if cmd not in existing:
         entries.append({"hooks": [{"type": "command", "command": cmd}]})
+# Garde-fou : apres chaque ecriture d'un _context.md ou d'un AGENTS.md, previent Claude s'il deborde
+garde = 'bash "$CLAUDE_PROJECT_DIR/Skills/create-context/setup/scripts/garde-contexte.sh"'
+post = hooks.setdefault("PostToolUse", [])
+if garde not in [h.get("command") for e in post for h in e.get("hooks", [])]:
+    post.append({"matcher": "Edit|Write", "hooks": [{"type": "command", "command": garde, "timeout": 5}]})
 json.dump(data, open(path, "w"), indent=2, ensure_ascii=False)
-print("      hooks pull/push branches")
+print("      hooks pull/push et garde-contexte branches")
 EOP
 echo "[3/5] hooks configures"
 # Raccourci des skills (une fois, pas un hook) : ~/.claude/skills et ~/.agents/skills → Skills/

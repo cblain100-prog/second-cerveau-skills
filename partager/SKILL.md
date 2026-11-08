@@ -12,6 +12,7 @@ Ce skill fait tout dans l'ordre, et refuse d'avancer tant qu'un contrôle échou
 ## 0. Ce qu'il faut savoir avant de commencer
 
 - Qui : prénom, rôle, email Google de la personne, et son équipe (Sales, Ops, Finance, Marketing, Support, RH). Une seule question groupée si ça manque.
+- Associé ou membre d'équipe ? Un associé (cofondateur, dirigeant à parts égales, conjoint ou parent qui codirige) décide avec le dirigeant : il reçoit tout le terrain en Éditeur, Finance comprise (§ 3, cas associé). Tout autre profil (salarié, assistant, freelance) suit le tableau standard. Dans le doute, poser la question.
 - Le terrain : `1 Terrains/<Business>/` (le seul dossier avec un `AGENTS.md` dans `1 Terrains/`).
 - Mac ou Windows chez le dirigeant et chez la personne (ça change le chemin de Drive).
 
@@ -64,6 +65,8 @@ L'ordre compte : Drive donne d'abord le moins, puis élargit dossier par dossier
 | 3 | `Process/<son équipe>/` | Éditeur | la personne |
 | 4 | `Process/Finance/` et `Docs/finance/` | héritage coupé, puis Éditeur | compta et direction seulement |
 
+**Cas associé** : une seule étape, `1 Terrains/<Business>/` en Éditeur. Pas d'étapes 2 à 4 : l'associé voit et modifie tout le terrain, Finance comprise. Si `Process/Finance/` a déjà un héritage coupé, l'ajouter aussi en Éditeur dessus. La règle « on ajoute, on n'efface pas » et la règle « un rédacteur par fichier » valent quand même (§ 5 et § 6). Le perso de chacun reste hors du terrain partagé : on ne partage jamais la racine du cerveau, même avec un associé.
+
 Deux façons de le faire :
 
 - **Si un connecteur Google Drive est branché** (outils `share_file`, `get_file_permissions`) : retrouver chaque dossier par son nom (`search_files`), poser les droits dans cet ordre, relire les permissions après chaque étape et les montrer. Pour l'étape 4, retirer les accès hérités puis ajouter les bons.
@@ -80,7 +83,7 @@ Créer `1 Terrains/<Business>/Equipe/<prenom-nom>/brief.md` : rôle, équipe, de
 Écrit pour elle, en langage courant, à copier dans un mail ou un message. Adapter Mac / Windows. Pas de tirets pour lister (retours à la ligne).
 
 ```
-Salut <Prénom>,
+<Prénom>,
 
 Tu as maintenant accès au dossier « <Business> » : c'est notre contexte d'équipe, tout ce qu'on sait sur la boîte, les clients et nos façons de faire. Voilà comment l'installer, une fois, dix minutes.
 
@@ -91,7 +94,7 @@ Tu as maintenant accès au dossier « <Business> » : c'est notre contexte d'éq
 5. Installe Claude Code si ce n'est pas fait, ouvre-le dans le dossier « <Business> », et dis-lui : « lance le script link-skills.sh qui est dans le dossier Skills ». C'est ce qui lui donne nos outils.
 6. Demande-lui « qu'est-ce que je dois faire aujourd'hui ? » pour voir que tout marche.
 
-Trois règles chez nous : tu écris seulement dans ton dossier Process/<équipe> et dans les dossiers clients ; on ajoute, on n'efface pas (une suppression est définitive pour tout le monde) ; si tu vois un fichier avec « [Conflit] » dans le nom, tu me le dis.
+Trois règles chez nous (pour un associé, remplacer la première par « tu as la main sur tout le dossier ») : tu écris seulement dans ton dossier Process/<équipe> et dans les dossiers clients ; on ajoute, on n'efface pas (une suppression est définitive pour tout le monde) ; si tu vois un fichier avec « [Conflit] » dans le nom, tu me le dis.
 
 <Prénom du dirigeant>
 ```
@@ -103,7 +106,7 @@ Ne pas conclure sans ces six points, faits avec la personne ou sur un second com
 1. Chez elle, `AGENTS.md` du terrain s'ouvre wifi coupé.
 2. Claude Code ouvert dans le terrain répond, et `/save` ou un skill du terrain répond (les raccourcis sont posés).
 3. Une modification faite chez le dirigeant arrive chez elle (noter le délai, en général moins de deux minutes).
-4. Une modification faite chez elle dans `Clients/` arrive chez le dirigeant ; une tentative dans `Process/Finance/` est refusée.
+4. Une modification faite chez elle dans `Clients/` arrive chez le dirigeant ; une tentative dans `Process/Finance/` est refusée (pour un associé : elle passe).
 5. Le même fichier modifié des deux côtés à trente secondes d'écart produit une copie « [Conflit] » : la montrer, dire où elle apparaît, rappeler la règle « un rédacteur par fichier ».
 6. Rien de la racine du cerveau (Perso, Admin) n'apparaît chez elle.
 
