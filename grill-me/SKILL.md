@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: Interview impitoyable pour extraire la connaissance de la tête de l'utilisateur sur un sujet, puis l'écrire en note structurée, rangée et reliée : en suivant la carte de routing du AGENTS.md du vault. Pose question sur question (une à la fois) jusqu'à avoir tout sorti : contexte client, parcours, méthode, idée de contenu, doctrine, décision. Utiliser quand l'utilisateur dit "grill me", "grille-moi", "interroge-moi sur X", "fais-moi sortir tout ce que je sais sur X", "prépare le dossier de X en m'interviewant", ou avant un appel/contenu où il faut faire remonter la nuance.
+description: "Interview impitoyable pour extraire la connaissance de la tête de l'utilisateur sur un sujet, puis l'écrire en note structurée, rangée et reliée : en suivant la carte de routing du AGENTS.md du vault. Pose question sur question (une à la fois) jusqu'à avoir tout sorti : contexte client, parcours, méthode, idée de contenu, doctrine, décision. Utiliser quand l'utilisateur dit \"grill me\", \"grille-moi\", \"interroge-moi sur X\", \"fais-moi sortir tout ce que je sais sur X\", \"prépare le dossier de X en m'interviewant\", ou avant un appel/contenu où il faut faire remonter la nuance."
 ---
 
 # Grill Me : Interview d'extraction de connaissance

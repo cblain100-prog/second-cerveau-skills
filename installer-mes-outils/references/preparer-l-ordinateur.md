@@ -112,7 +112,7 @@ Toujours sans Terminal pour elle, et toujours par `npx --yes`, sans rien install
 
 Les connecteurs ajoutés dans les réglages de son compte Claude apparaissent tout seuls dans l'onglet Code : pas de seconde connexion.
 
-1. Dans l'application Claude : **Customize** dans la barre de gauche, **Connectors**, **Discover** pour parcourir l'annuaire, puis **Connect to Claude**. Depuis l'onglet Code : **+** à côté de la zone de saisie, **Add connectors**.
+1. Depuis l'onglet Code : **+** à côté de la zone de saisie, **Add connectors** (ou **Connectors**, **Browse connectors**), puis **Connect to Claude** (ou **Add**, selon la page). Autre chemin : **Plugins** dans la barre de gauche (qui s'appelait **Customize** : dans l'ancienne présentation, **Customize**, **Connectors**, **Discover**).
 2. **Vercel** : Connect, elle se connecte, choisit son équipe personnelle, Authorize.
 3. **Supabase** (si elle a une base) : Connect, choisit son organisation, Authorize.
 

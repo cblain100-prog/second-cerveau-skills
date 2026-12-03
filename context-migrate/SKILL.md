@@ -1,6 +1,6 @@
 ---
 name: context-migrate
-description: "Installe ton contexte Claude Code avec la méthode des Terrains dans un dossier qui en contient DÉJÀ une partie (AGENTS.md, memory.md, profil.md, notes, dossiers de clients, ancien schéma). Explore l'existant en silence, récupère aussi ce que ChatGPT ou Claude savent déjà (textes à copier-coller pour leur mémoire et chaque projet), ne pose que les questions qui manquent, puis range chaque information dans la structure cible (AGENTS.md unique, terrain business, terrains de vie) sans rien perdre : l'ancien contexte est archivé, jamais supprimé. Utiliser quand l'utilisateur dit \"/context-migrate\", \"migre mon contexte\", \"j'ai déjà un AGENTS.md\", \"reprends mon contexte existant\", \"mets mon contexte à la nouvelle structure\", ou quand /create-context découvre un dossier déjà rempli (ancien nom : /onboarding-migrate)."
+description: "Installe ton contexte Claude Code avec la méthode des Terrains dans un dossier qui en contient DÉJÀ une partie (AGENTS.md, memory.md, profil.md, notes, dossiers de clients, ancien schéma). Explore l'existant en silence, demande aussi, toujours, où vit le reste du contexte et va le chercher (ChatGPT ou Claude par textes à copier-coller pour leur mémoire et chaque projet, agents créés dans un autre outil, dossier Google Drive ou de l'ordinateur que la personne donne), ne pose que les questions qui manquent, puis range chaque information dans la structure cible (AGENTS.md unique, terrain business, terrains de vie) sans rien perdre : l'ancien contexte est archivé, jamais supprimé. Utiliser quand l'utilisateur dit \"/context-migrate\", \"migre mon contexte\", \"j'ai déjà un AGENTS.md\", \"reprends mon contexte existant\", \"mets mon contexte à la nouvelle structure\", ou quand /create-context découvre un dossier déjà rempli (ancien nom : /onboarding-migrate)."
 ---
 
 # Context migrate : absorber un contexte existant, puis structurer en Terrains
@@ -60,9 +60,9 @@ au cas où.
 
 ---
 
-## Phase 0.3 : ce que ChatGPT et Claude savent déjà
+## Phase 0.3 : où vit le reste du contexte (ChatGPT, Claude, agents, Google Drive)
 
-Comme `/create-context` : suis `../create-context/references/import-ia.md` (la question, les textes à copier-coller pour la mémoire et pour chaque projet, le rangement des réponses). Chaque réponse collée est une source de plus dans la carte de couverture de la Phase -1. Si un fichier du dossier et l'import se contredisent, demande lequel est vrai, ne choisis pas seul. « non » → Phase 0.5.
+Comme `/create-context`, et **obligatoire comme chez lui** : le dossier ouvert n'est presque jamais la seule source. Demande où la personne a du contexte ailleurs (ChatGPT, Claude, agents créés dans un autre outil, dossier Google Drive ou autre dossier de l'ordinateur), et dès qu'elle cite un dossier, demande-lui de te le donner puis lis-le toi-même. Suis `../create-context/references/import-ia.md` (la question, les textes à copier-coller pour la mémoire et pour chaque projet ou agent, la lecture d'un dossier au § 3 bis, le rangement). Chaque réponse collée et chaque document lu est une source de plus dans la carte de couverture de la Phase -1. Si un fichier du dossier et l'import se contredisent, demande lequel est vrai, ne choisis pas seul. « rien » → Phase 0.5.
 
 ---
 
@@ -164,7 +164,7 @@ Suis `../create-context/references/structure.md` pour tout ce qui est créé. Ce
 
 ### 3.3 Le reste
 
-Steps 3 à 10 de la Phase 3 de `/create-context` (structure.md § 3 à § 7, et l'import ChatGPT / Claude s'il a eu lieu), en écrivant les nouveaux fichiers **à partir de l'existant plus l'interview**, sans placeholder. Les contrôles de fin (§ 7) sont obligatoires (le 7, garde-fou, compte double ici : l'existant repris gonfle vite un `_context.md`, ce qui déborde part en notes dans `Docs/`), plus un huitième :
+Steps 3 à 10 de la Phase 3 de `/create-context` (structure.md § 3 à § 7, et l'import de la Phase 0.3 s'il a eu lieu), en écrivant les nouveaux fichiers **à partir de l'existant plus l'interview**, sans placeholder. Les contrôles de fin (§ 7) sont obligatoires (le 7, garde-fou, compte double ici : l'existant repris gonfle vite un `_context.md`, ce qui déborde part en notes dans `Docs/`), plus un huitième :
 
 ```bash
 # 8. plus aucune trace de l'ancien schéma hors archive

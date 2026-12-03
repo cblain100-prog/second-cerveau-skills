@@ -131,9 +131,10 @@ Il y a deux sortes de terrains :
    Ton contenu (LinkedIn, YouTube, newsletter) N'EST PAS un terrain à part :
    c'est le marketing de ton business, il vit dedans.
 
-2. TA VIE : Perso (famille, souvenirs, objectifs), Admin (papiers, banque,
-   logement), Santé si tu veux suivre ça. Un terrain de vie est simple :
-   un fichier de contexte et des pièces.
+2. TA VIE, seulement si tu veux : Perso (famille, souvenirs, objectifs),
+   Admin (papiers, banque, logement), Santé. Un terrain de vie est simple :
+   un fichier de contexte et des pièces. Rien n'oblige à mettre ton perso :
+   dis « seulement le business » et je ne crée que ton terrain d'activité.
 
 Exemples :
 

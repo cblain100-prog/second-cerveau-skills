@@ -1,6 +1,6 @@
 ---
 name: save
-description: Sauvegarde de fin de session. Lit d'abord la carte de routing du AGENTS.md du vault, puis range AUTOMATIQUEMENT ce qui mérite d'être gardé (décisions, infos, idées, brouillons, ressources) dans les bons dossiers selon cette carte : sans demander. N'écrit JAMAIS dans AGENTS.md. Skill général : il s'adapte à n'importe quel vault via son AGENTS.md. Utiliser quand l'utilisateur dit "/save", "save", "sauvegarde", "garde ça", "note ça", "enregistre la session", ou à la fin d'une conversation riche.
+description: "Sauvegarde de fin de session. Lit d'abord la carte de routing du AGENTS.md du vault, puis range AUTOMATIQUEMENT ce qui mérite d'être gardé (décisions, infos, idées, brouillons, ressources) dans les bons dossiers selon cette carte : sans demander. N'écrit JAMAIS dans AGENTS.md. Skill général : il s'adapte à n'importe quel vault via son AGENTS.md. Utiliser quand l'utilisateur dit \"/save\", \"save\", \"sauvegarde\", \"garde ça\", \"note ça\", \"enregistre la session\", ou à la fin d'une conversation riche."
 ---
 
 # Save : Sauvegarde auto fin de session (pilotée par AGENTS.md)

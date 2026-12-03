@@ -1,6 +1,6 @@
 ---
 name: create-app
-description: "Crée n'importe quelle app, cockpit compris, dans les comptes GitHub, Vercel et Supabase de la personne, sans Terminal : elle parle, Claude lance tout. Deux choix décident de tout : quel code (le cockpit livré dans le skill, ou une autre app sur son socle : connexion, double authentification, coffre, Réglages) et qui l'utilise (interne ou partagée), d'où la sécurité. Part de ce qui est déjà décidé (plan de séance, maquette, fiche), lit le contexte (jamais Perso, Admin, Santé), ne pose que les questions restantes. Finit avec l'app en local (Apps/, dépôt privé) et en ligne, une fiche de l'app (nom-de-l-app.md) et un onglet Clés et jeton. Aussi : reprendre une app existante. Utiliser quand l'utilisateur dit \"/create-app\", \"/creer-mon-cockpit\", \"crée mon cockpit\", \"installe mon cockpit\", \"crée-moi une app\", \"nouvelle app\", \"je veux créer un outil/un SaaS\", \"reprends l'app X\", \"où est le code de X\", ou décrit un outil, un site ou un dashboard à construire."
+description: "Crée n'importe quel outil (outil interne, portail, tableau de bord, site) dans les comptes GitHub, Vercel et Supabase de la personne, sans Terminal : elle parle, Claude lance tout. Décide seul s'il faut une base de données Supabase selon ce que fait l'outil, et l'annonce. Pose la sécurité d'office selon qui l'utilise (soi, son équipe, ses clients) : connexion, coffre des clés, chaque donnée protégée. Montre trois maquettes au choix avant de construire. Part de ce qui est déjà décidé (plan de séance, maquette, fiche), lit le contexte (jamais Perso, Admin, Santé), ne pose que les questions restantes. Finit avec l'outil en local (Apps/, dépôt privé) et en ligne, et sa fiche. Aussi : reprendre un outil existant. Utiliser quand l'utilisateur dit \"/create-app\", \"crée-moi un outil\", \"crée-moi une app\", \"nouvelle app\", \"je veux créer un outil/un SaaS\", \"reprends l'app X\", \"où est le code de X\", ou décrit un outil, un site ou un dashboard à construire."
 ---
 
 # Create App : créer une app ou le cockpit, du cadrage à la mise en ligne
@@ -42,9 +42,14 @@ Le prompt d'ouverture dit souvent ce qu'on crée (« crée mon cockpit », « cr
 |---|---|---|
 | Le cockpit | `modele/cockpit.tar.gz` avec ses catégories | `cockpit.fiche.json`, catégories choisies (`references/cockpit.md`) |
 | Une autre app avec des comptes (outil interne, portail, SaaS, dashboard) | le même code, réduit au **socle** : `"modules": []` | `cockpit.fiche.json` du socle, puis l'app se construit dessus (§ 9) |
-| Un site public sans compte (vitrine, landing) | Next.js neuf, sans Supabase sauf formulaire | pas de fiche de création ; dépôt privé et Vercel posés à la main (§ 9) |
+| Un site public sans compte (vitrine, landing) | Si le skill `create-site` est installé, c'est lui qui s'en charge (il rend d'abord un plan du site) : passe-lui la main. Sinon : Next.js neuf, sans Supabase sauf formulaire | pas de fiche de création ; dépôt privé et Vercel posés à la main (§ 9) |
 
-Le socle, c'est le noyau du cockpit, toujours installé : connexion, double authentification, inscriptions fermées, équipe, coffre chiffré, Réglages, Clés et jeton, sécurité vérifiée en direct. Une app ne recode jamais ces briques. Détail une fois le code extrait : `$CODE/docs/socle.md`.
+**Avec ou sans Supabase : c'est toi qui décides, d'après ce que fait l'outil, et tu l'annonces.** Ne pose jamais la question à la personne : elle ne sait pas trancher et répondra toujours « oui ». Déduis-le de ce qu'elle a décrit (plan de séance, fiche, contexte), puis dis-le en une ou deux phrases avec la raison, dans ses mots, avant de continuer ; elle peut te corriger.
+- **Supabase**, donc le socle (ligne 2 du tableau), dès que l'outil doit garder quelque chose d'une visite à l'autre (clients, devis, chantiers, fichiers envoyés, un historique, des réglages), que plusieurs personnes y travaillent, ou qu'il faut des comptes. Exemple d'annonce : « Je crée une base de données Supabase : ton outil va garder tes devis et ton équipe s'y connectera avec son compte. »
+- **Pas de Supabase** (ligne 3), seulement si l'outil ne fait qu'afficher ou calculer et ne garde rien : calculateur, simulateur, visionneuse, page de présentation. Exemple : « Pas de base de données : ton outil calcule et affiche, il ne garde rien et n'a pas de comptes. Si un jour il doit retenir quelque chose, on ajoutera Supabase. »
+- **Dans le doute, Supabase** : un outil qui ne fait qu'afficher aujourd'hui finit presque toujours par devoir retenir quelque chose, et sans base il n'a ni mémoire ni porte d'entrée.
+
+Le socle, c'est le noyau du cockpit, toujours installé : connexion, inscriptions fermées, équipe, coffre chiffré, Réglages, Clés et jeton, sécurité vérifiée en direct. Une app ne recode jamais ces briques. Détail une fois le code extrait : `$CODE/docs/socle.md`.
 
 **Choix 2 : qui l'utilise.** Il fixe la sécurité (§ 5, question 1). Le cockpit peut être interne (seule) ou partagé (équipe, et ses clients s'il a l'espace client).
 
@@ -65,7 +70,8 @@ Où ira la fiche : business en général, `$TERRAINS/<Business>/Apps/<app>.md` ;
    ```
    mkdir -p "$CODE" && cd "$CODE" && { test -e package.json || tar -xzf "$SKILL_DIR/modele/cockpit.tar.gz" -C "$CODE"; } && npm ci
    ```
-4. Vérifie d'abord ce que l'installation a déjà branché (`references/cles.md`, en haut : connexions GitHub et Vercel, jeton Supabase de `~/.supabase-jeton` recopié dans `$CODE/.env`, puis `npm run creer -- --verifier`, qui ne crée rien), puis seulement les clés qui manquent.
+4. **Vercel relié à GitHub, avant toute création** : c'est ce qui fait qu'un envoi du code sur GitHub met l'app en ligne tout seul. La création relie le projet Vercel au dépôt (étape « Relier Vercel à ton dépôt GitHub »), mais seulement si l'application Vercel est installée sur son compte GitHub ; sinon elle ne fait qu'avertir. Ouvre-lui https://github.com/apps/vercel/installations/new : elle choisit son compte personnel, **All repositories**, puis **Install** (déjà installée : **Configure**, vérifier **All repositories**, **Save**). Puis, dans Vercel, Account Settings, Authentication, Login Connections : GitHub doit y figurer, sinon ses mises en ligne restent bloquées.
+5. Vérifie d'abord ce que l'installation a déjà branché (`references/cles.md`, en haut : connexions GitHub et Vercel, jeton Supabase de `~/.supabase-jeton` recopié dans `$CODE/.env`, puis `npm run creer -- --verifier`, qui ne crée rien), puis seulement les clés qui manquent.
 
 Si tu lances pour une autre personne (tu l'accompagnes, tu es son prestataire) : `references/creation.md`, section « Si quelqu'un lance pour une autre personne », avant de commencer.
 
@@ -102,13 +108,21 @@ Pour le cockpit, les questions de métier (le matin, ce qu'elle vend et comment 
 | **Interne** (une personne) | Un seul compte, l'admin. Inscription libre fermée. Toute ligne lisible par l'admin seulement (`is_admin()` dans la base). Pas d'onglet Équipe, pas d'invitation. Fiche : `"equipe": "solo"`. |
 | **Partagée, équipe** | Comptes créés par invitation seulement (jamais d'inscription libre). Rôles admin et membre, pages ouvertes à chaque personne (onglet Équipe du socle). Politiques par rôle. Fiche : `"equipe": "equipe"`. |
 | **Partagée, clients** | Chaque client a son compte et ne voit que ses propres lignes (politique par compte ou par client sur chaque table). Comptes clients par l'espace client du socle (`plateforme-client` dans `modules`), jamais par inscription libre. Une page sur les données personnelles (RGPD, le règlement européen) dès que des données personnelles de ses clients circulent. |
-| **Renforcé** (s'ajoute à un des trois) | Paiement, données personnelles, documents : clé secrète et clé service role (celle qui passe outre la sécurité de la base) jamais côté navigateur, webhooks vérifiés par signature, aucun journal qui affiche une donnée sensible, double authentification exigée pour les actions sensibles (déjà dans le socle). |
+| **Renforcé** (s'ajoute à un des trois) | Paiement, données personnelles, documents : clé secrète et clé service role (celle qui passe outre la sécurité de la base) jamais côté navigateur, webhooks vérifiés par signature, aucun journal qui affiche une donnée sensible. |
 
 Il n'existe plus de niveau « authentifié = accès à tout » : avec l'inscription ouverte, n'importe qui pourrait créer un compte et tout voir.
 
 ## 6. Proposer, puis écrire la fiche
 
 Présente simplement ce qui sera créé : le nom, le type et ce que ça change pour elle (« toi seule », « ton équipe sur invitation », « chaque client voit seulement ses données »), les catégories ou écrans retenus, la charte, ce qui n'existe pas encore, ce qu'il faudra brancher ensuite. Rien ne se crée avant qu'elle valide.
+
+**Trois maquettes, elle choisit (autre app et site ; pas le cockpit, qui a déjà son design).** Une fois les écrans validés et avant la fiche, montre-lui à quoi l'app va ressembler. Sauté seulement si elle a déjà une maquette validée (§ 4).
+
+1. **Une référence d'abord** : « Un site ou une app dont tu aimes le look ? Sinon, on en choisit un sur Dribbble (dribbble.com). » Une capture ou un lien suffit.
+2. **Trois maquettes du même écran principal**, vraiment différentes (pas trois couleurs du même gabarit) : une sobre et dense, une plus aérée, une plus audacieuse, toutes tirées de la référence et de sa charte. Du vrai contenu de son métier (ses mots, des exemples réalistes), jamais de faux texte. Polices prises dans la liste fermée de `references/cockpit.md`, pour que la maquette retenue se construise telle quelle. Si un skill de design est installé (`frontend-design`, `ui-ux-pro-max`), appuie-toi dessus.
+3. **Ce qui fait « fait par une IA », toujours refusé** : dégradés violets, icônes dans des pastilles de couleur, texte gris pâle, faux graphiques ou faux widgets sans rapport avec les données, titres géants en capitales, trop de texte. Un titre, une ligne, une action par écran ; le détail derrière un bouton.
+4. **Fichiers** : `$CODE/maquettes/maquette-a.html`, `-b`, `-c` (HTML seul, sans données réelles ni clé). Ouvre-les dans son navigateur (`open`). Avant de les montrer, regarde chaque rendu par capture d'écran : rien de coupé, rien qui se chevauche, lisible sur téléphone.
+5. **Elle choisit** une maquette, ou un mélange (« le menu de A, les cartes de C »). Tu corriges jusqu'à ce qu'elle dise oui, puis tu gardes `$CODE/maquettes/retenue.html`, tu reportes ses couleurs et polices dans la fiche, et tu notes le choix dans `$CODE/PLAN.md`. Au § 9, chaque écran se construit dans ce style.
 
 - **Cockpit** : `references/cockpit.md`, « Proposer le cockpit, puis écrire la fiche ».
 - **Autre app sur le socle** : `"$CODE/cockpit.fiche.json"` (jamais dans le contexte ; ignoré par git), au format `cockpit.fiche.schema.json` du code :
@@ -140,13 +154,13 @@ Pour un site public sans compte : `git init -b main`, `.gitignore` (`.env`, `.en
 
 L'app est **toujours mise en ligne sur Vercel**, derrière la connexion quand elle a des comptes. Des pages ouvertes sans connexion (une page d'inscription à un événement, une page publique d'acceptation de devis) seulement si elle le demande, et chacune se dit dans la fiche.
 
-## 8. Première connexion et double authentification
+## 8. Première connexion
 
-Maintenant, avec elle, pas « plus tard » : `references/creation.md`, « Première connexion et double authentification ». Vérification : `npm run creer -- --verifier-2fa`.
+Maintenant, avec elle, pas « plus tard » : `references/creation.md`, « Première connexion ». Pas de double authentification : ne la propose pas et n'en parle pas. Juste après, rends-la entièrement facultative dans le code (le socle l'exige encore pour inviter, les clés, le coffre) : `references/sans-double-authentification.md`.
 
 ## 9. Construire l'app (autre app seulement)
 
-Le cockpit est fini à l'étape 8 : passe au § 10. Pour une autre app, construis maintenant ses écrans sur le socle, en lisant d'abord `$CODE/AGENTS.md` et `$CODE/docs/socle.md` (la recette d'un module : `$CODE/docs/modules.md`).
+Le cockpit est fini à l'étape 8 : passe au § 10. Pour une autre app, construis maintenant ses écrans sur le socle, en lisant d'abord `$CODE/AGENTS.md` et `$CODE/docs/socle.md` (la recette d'un module : `$CODE/docs/modules.md`). Chaque écran suit la maquette retenue (`$CODE/maquettes/retenue.html`, § 6) et se vérifie par capture d'écran contre elle avant d'être montré.
 
 - Chaque table neuve : sécurité par ligne activée dans la même migration que sa création, politiques selon le type (§ 5), et ses `GRANT` explicites (depuis le 30/10/2026, une table du schéma `public` n'est plus exposée sans eux ; le strict nécessaire, rien pour `anon` si l'app n'en a pas besoin).
 - Un outil appelé par l'app : sa carte dans Réglages, Clés et jeton (`$CODE/docs/ajouter-une-cle-ou-un-connecteur.md`). La clé est collée par la personne dans l'app, chiffrée dans sa base, jamais dans le `.env`, jamais ici, jamais en variable Vercel. Seules les clés techniques (accès à la base, clé du coffre, `CRON_SECRET`, secrets de signature des webhooks) sont des variables Vercel.
@@ -244,7 +258,7 @@ Son propre domaine si elle veut, et comment faire évoluer l'app (et prendre une
 - Mettre le code ou le `.env` dans le contexte ou dans un dossier synchronisé.
 - Une table sans sécurité par ligne, même « le temps de tester ». Une inscription libre ouverte.
 - Une clé d'outil ailleurs que dans Réglages, Clés et jeton. Une clé secrète côté navigateur ou dans le code.
-- Recoder la connexion, la double authentification ou le coffre dans une app : c'est le socle.
+- Recoder la connexion ou le coffre dans une app : c'est le socle.
 - Les comptes d'un tiers (accompagnateur compris) pour l'app d'une personne : toujours les siens.
 - Un dépôt public. Deux copies du même code.
 - Expliquer Git, GitHub ou la sécurité de la base sauf si elle demande.

@@ -39,7 +39,7 @@ Commencée le <date>. Pour reprendre : ouvre l'onglet Code en mode Local (« Cet
 - [ ] Page locale vue dans le navigateur
 - [ ] Vercel relié au dépôt
 - [ ] Première boucle complète : modifié, vu en local, publié, vu en ligne, annulé
-- [ ] Je sais revenir en arrière (Instant Rollback, revert, puis Undo Rollback)
+- [ ] Je sais revenir en arrière (Instant Rollback, revert, puis Manage et Confirm sur Vercel)
 
 ## Notes
 

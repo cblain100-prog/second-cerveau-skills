@@ -43,7 +43,7 @@ Un **commit** enregistre la modification dans l'historique, avec son message («
 
 1. **En ligne, tout de suite** : Vercel, le projet, **Instant Rollback** (sur la version en ligne, ou menu à trois points dans **Deployments**). C'est immédiat. Sur le plan gratuit (Hobby), on ne revient qu'au déploiement juste avant. « Promote to Production » n'est pas un retour en arrière : il reconstruit une preview. Le code sur GitHub, lui, n'a pas bougé.
 2. **Puis dans le code** : sur son accord, `git revert --no-edit HEAD` (crée un commit qui annule le dernier, sans effacer l'historique), contrôle du build, puis `git push`. Sans ce revert, le prochain envoi remettrait l'erreur en ligne.
-3. Après un retour en arrière, les envois suivants sur `main` ne passent plus en ligne tout seuls (doc Vercel, Instant Rollback). Une fois le code réparé, dis-lui de cliquer **Undo Rollback** sur la page du projet.
+3. Après un retour en arrière, les envois suivants sur `main` ne passent plus en ligne tout seuls (doc Vercel, Instant Rollback). Une fois le code réparé et publié, dis-lui de cliquer **Manage** sur la vignette de la version en ligne, de choisir le nouveau déploiement, puis **Confirm** (doc Vercel, « Undo a rollback »).
 4. Une donnée effacée dans la base ne revient pas par ce chemin : seule une sauvegarde la répare (sur le plan gratuit de Supabase, il n'y a pas de sauvegarde automatique).
 
 ## Un changement risqué : une branche et une adresse de test

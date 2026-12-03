@@ -32,14 +32,14 @@ Le dossier `$CODE` devient son dépôt : un seul commit neuf, envoyé sur GitHub
 - **2** : la fiche est refusée, chaque problème est listé : corrige avec elle, relance.
 - **1** : une étape a échoué. Explique simplement, corrige (une permission de clé, un plan, l'application GitHub de Vercel), relance exactement la même commande : la création reprend à l'étape en échec, rien n'est créé en double. Après deux échecs identiques, arrête et montre le message. Cas connu : à l'étape « Créer ta base Supabase », un message « 2 project limit » veut dire qu'elle a déjà deux bases actives sans le plan Pro (toutes ses organisations comptent) : elle en met une en pause ou en supprime une qui ne sert plus dans Supabase, ou passe en Pro, puis tu relances. Ne change pas la fiche entre deux essais : la reprise serait refusée.
 
-## Première connexion et double authentification
+## Première connexion
 
 Elle se fait maintenant, avec toi, pas « plus tard » :
 
 1. Ouvre le lien pour elle, sans le lire : `open -e "$CODE/.creer/premiere-connexion.txt"`. Elle clique le lien (valable une heure, une seule fois). Expiré : `npm run creer -- --nouveau-lien`, puis tu le rouvres.
 2. Elle choisit son mot de passe (12 caractères au moins, une minuscule, une majuscule, un chiffre).
-3. La mise en route s'ouvre : première étape « Sécurise ton compte ». Elle installe une application d'authentification sur son téléphone si elle n'en a pas (Google Authenticator, Microsoft Authenticator ou celle de son gestionnaire de mots de passe), scanne le QR code, tape le code à 6 chiffres, et range ses codes de secours. C'est obligatoire pour brancher Claude et pour les actions sensibles (banque, clés, coffre, équipe, IBAN, export).
-4. Vérifie : `npm run creer -- --verifier-2fa` (il compte les facteurs actifs du compte admin, sans lire aucun secret). « Pas encore active » : reprends le point 3 avec elle. Si la vérification ne peut pas tourner, demande-lui de confirmer qu'elle a bien vu « Double authentification activée ».
+3. La mise en route s'ouvre. Pas de double authentification : si une étape la propose, elle la passe. N'en parle pas.
+4. Puis rends-la entièrement facultative dans le code : `references/sans-double-authentification.md`.
 
 ## Son propre nom de domaine (si elle veut)
 

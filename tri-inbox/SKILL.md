@@ -1,6 +1,6 @@
 ---
 name: tri-inbox
-description: Vide et trie le dossier 0 Inbox/. Lit d'abord la carte de routing du AGENTS.md du vault, inventorie tout ce qui traîne dans l'inbox (notes .md, images, PDF, exports, dossiers, liens), lit/extrait le contenu de chaque item, puis le range AUTOMATIQUEMENT dans le bon dossier selon cette carte : sans demander. N'écrit JAMAIS dans AGENTS.md. Skill général : il s'adapte à n'importe quel vault via son AGENTS.md. Utiliser quand l'utilisateur dit "/tri-inbox", "tri inbox", "trie l'inbox", "traite l'inbox", "vide l'inbox", "range l'inbox", "process inbox".
+description: "Vide et trie le dossier 0 Inbox/. Lit d'abord la carte de routing du AGENTS.md du vault, inventorie tout ce qui traîne dans l'inbox (notes .md, images, PDF, exports, dossiers, liens), lit/extrait le contenu de chaque item, puis le range AUTOMATIQUEMENT dans le bon dossier selon cette carte : sans demander. N'écrit JAMAIS dans AGENTS.md. Skill général : il s'adapte à n'importe quel vault via son AGENTS.md. Utiliser quand l'utilisateur dit \"/tri-inbox\", \"tri inbox\", \"trie l'inbox\", \"traite l'inbox\", \"vide l'inbox\", \"range l'inbox\", \"process inbox\"."
 ---
 
 # Tri-inbox : Vide et range le dossier `0 Inbox/` (piloté par AGENTS.md)
